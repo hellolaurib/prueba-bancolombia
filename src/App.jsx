@@ -5,16 +5,22 @@ import MisDivisas from './screens/MisDivisas'
 import PagosPendientes from './screens/PagosPendientes'
 import ElegirCompra from './screens/ElegirCompra'
 import Cotizacion from './screens/Cotizacion'
+import CelularAndres from './screens/CelularAndres'
 import Aprobacion from './screens/Aprobacion'
 import Confirmacion from './screens/Confirmacion'
 
 // Flow (Figma page "Bancolombia 3"):
-// 01 Mis divisas → 01b Pagos pendientes → 02 Elegir cómo comprar →
-// 03 Cotización → [push to Andrés] → 04 Aprobación → 05 Confirmación
+// Divisas → Pagos pendientes → Comprar → Cotización → (Carolina sends)
+// → Andrés's phone [push] → Aprobación → Confirmación
 const PUSHES = {
   dolar: { title: 'El dólar subió 2%', body: 'Tu pago del 20 ene cuesta $ 1,6 M más. Toca para ver opciones' },
   aprobar: { title: 'Carolina pide aprobar una compra', body: 'USD 40.000 · Pago proveedor EE. UU.' },
 }
+
+const DOLAR_DELAY = 2500 // market alert after opening the app
+const DOLAR_VISIBLE = 5000 // then it hides so it doesn't cover "Hola, Carolina"
+const TO_ANDRES = 1500 // after "Enviado a Andrés ✓", switch to his phone
+const ANDRES_PUSH = 1200 // his push arrives shortly after
 
 export default function App() {
   const [stack, setStack] = useState(['divisas'])
@@ -40,16 +46,28 @@ export default function App() {
     setStack(['divisas'])
   }
 
-  // The market alert arrives shortly after opening the app.
   useEffect(() => {
-    const t = setTimeout(() => setPush((p) => p ?? 'dolar'), 2500)
+    const t = setTimeout(() => setPush((p) => p ?? 'dolar'), DOLAR_DELAY)
     return () => clearTimeout(t)
   }, [])
 
-  const enviar = () => {
-    setEnviado(true)
-    setTimeout(() => setPush('aprobar'), 800)
-  }
+  useEffect(() => {
+    if (push !== 'dolar') return
+    const t = setTimeout(() => setPush((p) => (p === 'dolar' ? null : p)), DOLAR_VISIBLE)
+    return () => clearTimeout(t)
+  }, [push])
+
+  useEffect(() => {
+    if (!(enviado && screen === 'cotizacion')) return
+    const t = setTimeout(() => go('andres'), TO_ANDRES)
+    return () => clearTimeout(t)
+  }, [enviado, screen])
+
+  useEffect(() => {
+    if (screen !== 'andres') return
+    const t = setTimeout(() => setPush('aprobar'), ANDRES_PUSH)
+    return () => clearTimeout(t)
+  }, [screen])
 
   const onPush = () => {
     if (push === 'dolar') go('elegir')
@@ -66,11 +84,12 @@ export default function App() {
           setEnviado(false)
           back()
         }}
-        onEnviar={enviar}
+        onEnviar={() => setEnviado(true)}
         onRechazar={home}
         enviado={enviado}
       />
     ),
+    andres: <CelularAndres pushVisible={push === 'aprobar'} />,
     aprobacion: <Aprobacion onBack={back} onAprobar={() => go('confirmacion')} onRechazar={home} />,
     confirmacion: <Confirmacion onInicio={home} />,
   }

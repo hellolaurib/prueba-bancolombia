@@ -4,8 +4,8 @@ import TabBar from '../components/TabBar'
 
 const MONEDAS = [
   { code: 'USD', name: 'Dólar', chip: '#f2cedba6', price: '$ 3.640', trend: 'Sube 2,0% esta semana', impact: 'Impacto: $4,8 M más', up: true, h: 146 },
-  { code: 'EUR', name: 'Euro', chip: '#e8deff', price: '$ 4.210', trend: 'Baja 0,4% esta semana', impact: 'Impacto: $6 M más', up: false, h: 147 },
-  { code: 'JPY', name: 'Yen', chip: '#ededef', price: '$ 2.350', trend: 'Baja 0,4% esta semana', debt: 'Debes JPY 120.000', impact: 'Impacto: $6 M más', up: false },
+  { code: 'EUR', name: 'Euro', chip: '#e8deff', price: '$ 4.210', trend: 'Baja 0,4% esta semana', up: false, h: 147 },
+  { code: 'JPY', name: 'Yen', chip: '#ededef', price: '$ 2.350', trend: 'Baja 0,4% esta semana', debt: 'Debes JPY 120.000', up: false, h: 147 },
 ]
 
 const ACCIONES = [
@@ -115,19 +115,18 @@ export default function MisDivisas({ onPendientes, onComprar }) {
                 </div>
                 <p className="whitespace-nowrap text-[28px] font-bold leading-normal text-ink">{m.price}</p>
                 <p className={`trim h-[14px] w-[142px] text-[14px] leading-[23px] ${m.up ? 'text-red' : 'text-green'}`}>{m.trend}</p>
-                <div className="flex w-full flex-col items-start gap-3 pt-[7px]">
-                  <div className="h-px w-full bg-line" />
-                  {m.debt ? (
-                    <div className="flex h-[31px] flex-col items-start gap-1 text-[14px] leading-[23px]">
-                      <p className="trim h-4 w-[120px] text-ink-2">{m.debt}</p>
-                      <p className="trim whitespace-nowrap text-green">{m.impact}</p>
-                    </div>
-                  ) : (
+                {/* Impact is shown only where the currency rose (it raises
+                    the cost); "más" next to a falling rate was contradictory. */}
+                {(m.impact || m.debt) && (
+                  <div className="flex w-full flex-col items-start gap-3 pt-[7px]">
+                    <div className="h-px w-full bg-line" />
                     <div className="flex h-[31px] flex-col items-start">
-                      <p className="trim whitespace-nowrap text-[14px] leading-[23px] text-ink">{m.impact}</p>
+                      <p className={`trim whitespace-nowrap text-[14px] leading-[23px] ${m.impact ? 'text-ink' : 'text-ink-2'}`}>
+                        {m.impact ?? m.debt}
+                      </p>
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
             ))}
             <div className="flex w-[306px] shrink-0 snap-start flex-col items-start gap-3 pr-5">

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { img } from '../assets'
 import { BottomBar, Deco, Icon, PrimaryButton, Title } from '../components/ui'
 import Header from '../components/Header'
@@ -6,7 +6,13 @@ import TabBar from '../components/TabBar'
 
 // 02 Elegir cómo comprar (node 213:645)
 export default function ElegirCompra({ onBack, onContinuar, onInicio }) {
-  const [opcion, setOpcion] = useState('ahora')
+  const [aviso, setAviso] = useState(0)
+
+  useEffect(() => {
+    if (!aviso) return
+    const t = setTimeout(() => setAviso(0), 2500)
+    return () => clearTimeout(t)
+  }, [aviso])
 
   return (
     <div className="relative flex h-full flex-col bg-bg">
@@ -27,8 +33,7 @@ export default function ElegirCompra({ onBack, onContinuar, onInicio }) {
           </div>
         </div>
 
-        <button
-          onClick={() => setOpcion('ahora')}
+        <div
           className="flex w-full animate-rise flex-col items-start gap-[10px] rounded-[16px] bg-white p-[14px] shadow-card transition active:scale-[0.99] [animation-delay:60ms]"
         >
           <div className="flex w-full items-center gap-3">
@@ -44,7 +49,7 @@ export default function ElegirCompra({ onBack, onContinuar, onInicio }) {
               </div>
               <p className="text-[12px] leading-[16px] text-ink-2">USD 40.000 a la tasa de este momento.</p>
             </div>
-            <Icon src={opcion === 'ahora' ? img.radioOn : img.radioOff} size={22} />
+            <Icon src={img.radioOn} size={22} />
           </div>
           <div className="flex w-full items-start gap-2 rounded-[12px] bg-lilac px-3 py-[10px]">
             <Icon src={img.icSparkle} size={18} />
@@ -52,20 +57,30 @@ export default function ElegirCompra({ onBack, onContinuar, onInicio }) {
               ¿Por qué te lo recomendamos? El dólar subió esta semana y tu pago vence en 5 días. Comprar hoy evita que te cueste más si sigue subiendo.
             </p>
           </div>
-        </button>
+        </div>
 
+        {/* Not built in this prototype: shown as "Próximamente" so it
+            doesn't lead to the buy-now review screen. */}
         <button
-          onClick={() => setOpcion('programar')}
-          className="flex w-full animate-rise items-center gap-3 rounded-[16px] bg-white p-[14px] shadow-card transition active:scale-[0.99] [animation-delay:120ms]"
+          onClick={() => setAviso((n) => n + 1)}
+          aria-disabled="true"
+          className="flex w-full animate-rise items-center gap-3 rounded-[16px] bg-white p-[14px] shadow-card [animation-delay:120ms]"
         >
-          <div className="flex rounded-full bg-line p-[9px]">
+          <div className="flex rounded-full bg-line p-[9px] opacity-60">
             <Icon src={img.icTarget2} size={20} />
           </div>
           <div className="flex min-w-px flex-1 flex-col items-start gap-[2px]">
-            <p className="whitespace-nowrap text-[16px] leading-[26px] text-ink">Programar por tasa objetivo</p>
+            <div className="flex items-center gap-2">
+              <p className="whitespace-nowrap text-[16px] leading-[26px] text-ink-2">Programar por tasa objetivo</p>
+              <div className="rounded-full bg-line px-2 py-[2px]">
+                <p className="whitespace-nowrap text-[11px] leading-normal text-ink-2">Próximamente</p>
+              </div>
+            </div>
             <p className="trim text-[14px] leading-[19px] text-ink-2">Se compra solo cuando el dólar llegue a la tasa que elijas.</p>
           </div>
-          <Icon src={opcion === 'programar' ? img.radioOn : img.radioOff} size={22} />
+          <span className="opacity-40">
+            <Icon src={img.radioOff} size={22} />
+          </span>
         </button>
 
         <div className="flex w-full items-center gap-2">
@@ -84,6 +99,16 @@ export default function ElegirCompra({ onBack, onContinuar, onInicio }) {
         </BottomBar>
         <TabBar active="divisas" onInicio={onInicio} />
       </div>
+
+      {aviso > 0 && (
+        <div
+          key={aviso}
+          role="status"
+          className="absolute bottom-[160px] left-1/2 z-20 w-[300px] -translate-x-1/2 animate-rise rounded-[14px] bg-ink px-4 py-3 text-center text-[13px] leading-[18px] text-white shadow-card"
+        >
+          Próximamente podrás programar compras por tasa objetivo.
+        </div>
+      )}
     </div>
   )
 }

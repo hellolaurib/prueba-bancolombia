@@ -18,7 +18,7 @@ export default function Cotizacion({ onBack, onEnviar, onRechazar, enviado }) {
     <div className="flex h-full flex-col bg-bg">
       <Header onBack={onBack} />
       <div className="no-scrollbar flex min-h-0 flex-1 flex-col items-start gap-3 overflow-y-auto px-5 py-4">
-        <Title eyebrow="Comprar">Revisa tu compra</Title>
+        <Title eyebrow="Divisas · Comprar">Revisa tu compra</Title>
 
         <div className="flex w-full animate-rise items-center gap-[10px] rounded-[16px] border border-yellow bg-yellow-soft px-[14px] py-3">
           <Icon src={img.icInfo} size={24} />
