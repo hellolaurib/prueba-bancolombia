@@ -38,7 +38,7 @@ export default function Confirmacion({ onInicio }) {
         </p>
       </div>
       <BottomBar>
-        <SecondaryButton onClick={onInicio}>Volver al comercio</SecondaryButton>
+        <SecondaryButton onClick={onInicio}>Volver al inicio</SecondaryButton>
         <PrimaryButton onClick={() => setDescargado(true)}>Descargar comprobante</PrimaryButton>
       </BottomBar>
       {descargado && (

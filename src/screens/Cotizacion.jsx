@@ -70,7 +70,7 @@ export default function Cotizacion({ onBack, onEnviar, onRechazar, enviado }) {
         <PrimaryButton onClick={onEnviar} disabled={enviado}>
           {enviado ? 'Enviado a Andrés ✓' : 'Enviar a aprobación'}
         </PrimaryButton>
-        <SecondaryButton onClick={onRechazar}>Rechazar</SecondaryButton>
+        <SecondaryButton onClick={onRechazar}>Cancelar</SecondaryButton>
       </BottomBar>
     </div>
   )

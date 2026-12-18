@@ -12,7 +12,7 @@ import Confirmacion from './screens/Confirmacion'
 // 01 Mis divisas → 01b Pagos pendientes → 02 Elegir cómo comprar →
 // 03 Cotización → [push to Andrés] → 04 Aprobación → 05 Confirmación
 const PUSHES = {
-  dolar: { title: 'El dolár ha bajado 0.2%', body: 'Es la hora de comprar. Ingresa ahora' },
+  dolar: { title: 'El dólar subió 2%', body: 'Tu pago del 20 ene cuesta $ 1,6 M más. Toca para ver opciones' },
   aprobar: { title: 'Carolina pide aprobar una compra', body: 'USD 40.000 · Pago proveedor EE. UU.' },
 }
 
@@ -45,13 +45,6 @@ export default function App() {
     const t = setTimeout(() => setPush((p) => p ?? 'dolar'), 2500)
     return () => clearTimeout(t)
   }, [])
-
-  // Market alert dismisses itself; the approval request stays until tapped.
-  useEffect(() => {
-    if (push !== 'dolar') return
-    const t = setTimeout(() => setPush(null), 6000)
-    return () => clearTimeout(t)
-  }, [push])
 
   const enviar = () => {
     setEnviado(true)

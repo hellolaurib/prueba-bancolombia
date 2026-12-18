@@ -3,8 +3,8 @@ import { Deco, Icon, LogoMark } from '../components/ui'
 import TabBar from '../components/TabBar'
 
 const MONEDAS = [
-  { code: 'USD', name: 'Dólar', chip: '#f2cedba6', price: '$ 3.640', trend: 'Sube 2,0% esta semana', debt: 'Debes USD 120.000', impact: 'Impacto: $6 M más', up: true },
-  { code: 'EUR', name: 'Euro', chip: '#e8deff', price: '$ 4.210', trend: 'Baja 0,4% esta semana', debt: 'Debes USD 120.000', impact: 'Impacto: $6 M más', up: false },
+  { code: 'USD', name: 'Dólar', chip: '#f2cedba6', price: '$ 3.640', trend: 'Sube 2,0% esta semana', impact: 'Impacto: $4,8 M más', up: true, h: 146 },
+  { code: 'EUR', name: 'Euro', chip: '#e8deff', price: '$ 4.210', trend: 'Baja 0,4% esta semana', impact: 'Impacto: $6 M más', up: false, h: 147 },
   { code: 'JPY', name: 'Yen', chip: '#ededef', price: '$ 2.350', trend: 'Baja 0,4% esta semana', debt: 'Debes JPY 120.000', impact: 'Impacto: $6 M más', up: false },
 ]
 
@@ -60,7 +60,7 @@ export default function MisDivisas({ onPendientes, onComprar }) {
         <div className="relative flex w-full flex-col items-start gap-[23px] bg-[#fafafa] px-5 pt-4 pb-7">
           <div className="flex w-full animate-rise flex-col items-start gap-[2px] rounded-[16px] bg-white p-4 shadow-card">
             <div className="flex w-full items-center justify-between">
-              <p className="text-[17px] leading-[28px] text-ink">Saldo disponible</p>
+              <p className="text-[17px] leading-[28px] text-ink">Cuenta Corriente</p>
               <Icon src={img.icChevronRight} size={20} />
             </div>
             <p className="trim text-[14px] leading-[23px] text-ink-2">Corriente 123 - 456789 - 00</p>
@@ -81,11 +81,11 @@ export default function MisDivisas({ onPendientes, onComprar }) {
               <Icon src={img.icClose} size={20} />
             </div>
             <p className="trim w-[222px] text-[14px] leading-[19px] text-ink-2">
-              Tu pago del 20 de enero a tu proveedor en EE. UU. ahora cuesta más que lo planeado.
+              Tu pago del 20 de enero cuesta más de lo planeado.
             </p>
             <div className="flex h-[50px] w-[242px] items-start justify-end pt-1">
               <div className="flex h-[39px] w-[138px] flex-col items-start gap-[2px] whitespace-nowrap">
-                <p className="text-[17px] leading-[28px] text-ink">$ 6.000.000 más</p>
+                <p className="text-[17px] leading-[28px] text-ink">$ 1.600.000 más</p>
                 <p className="trim text-[11px] leading-[23px] text-ink-2">Frente a tu presupuesto</p>
               </div>
               <button
@@ -106,7 +106,7 @@ export default function MisDivisas({ onPendientes, onComprar }) {
 
           <div className="no-scrollbar -mx-5 flex w-[calc(100%+40px)] snap-x snap-mandatory items-start gap-3 overflow-x-auto px-5 pb-2">
             {MONEDAS.map((m) => (
-              <div key={m.code} className="flex w-[250px] shrink-0 snap-start flex-col items-start gap-1 overflow-clip rounded-[16px] bg-white p-4 shadow-card">
+              <div key={m.code} style={{ height: m.h }} className="flex w-[250px] shrink-0 snap-start flex-col items-start gap-1 overflow-clip rounded-[16px] bg-white p-4 shadow-card">
                 <div className="flex items-center gap-2">
                   <div className="rounded-[6px] px-2 py-[2px]" style={{ background: m.chip }}>
                     <p className="text-[12px] leading-normal text-ink">{m.code}</p>
@@ -117,10 +117,16 @@ export default function MisDivisas({ onPendientes, onComprar }) {
                 <p className={`trim h-[14px] w-[142px] text-[14px] leading-[23px] ${m.up ? 'text-red' : 'text-green'}`}>{m.trend}</p>
                 <div className="flex w-full flex-col items-start gap-3 pt-[7px]">
                   <div className="h-px w-full bg-line" />
-                  <div className="flex h-[31px] flex-col items-start gap-1 text-[14px] leading-[23px]">
-                    <p className="trim h-4 w-[120px] text-ink-2">{m.debt}</p>
-                    <p className={`trim whitespace-nowrap ${m.up ? 'text-red' : 'text-green'}`}>{m.impact}</p>
-                  </div>
+                  {m.debt ? (
+                    <div className="flex h-[31px] flex-col items-start gap-1 text-[14px] leading-[23px]">
+                      <p className="trim h-4 w-[120px] text-ink-2">{m.debt}</p>
+                      <p className="trim whitespace-nowrap text-green">{m.impact}</p>
+                    </div>
+                  ) : (
+                    <div className="flex h-[31px] flex-col items-start">
+                      <p className="trim whitespace-nowrap text-[14px] leading-[23px] text-ink">{m.impact}</p>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}

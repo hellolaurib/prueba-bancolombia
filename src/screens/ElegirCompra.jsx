@@ -19,7 +19,6 @@ export default function ElegirCompra({ onBack, onContinuar, onInicio }) {
           <p className="trim whitespace-nowrap text-[14px] leading-[23px] text-line-2">USD 40.000 · vence el 20 de enero</p>
           <div className="flex w-full items-center justify-between pt-[10px]">
             <div className="flex flex-col items-start whitespace-nowrap leading-normal">
-              <p className="text-[12px] text-line-2">Hoy te cuesta</p>
               <p className="text-[24px] font-bold text-white">$ 145.600.000</p>
             </div>
             <div className="rounded-full bg-yellow px-[10px] py-1">
