@@ -18,7 +18,7 @@ export default function Push({ title, body, onClick }) {
         </div>
         <div className="flex flex-col items-start gap-px leading-normal">
           <p className="whitespace-nowrap text-[11px] text-line-2">Bancolombia Negocios · ahora</p>
-          <p className="whitespace-nowrap text-[13px] font-bold text-white">{title}</p>
+          <p className="w-[270px] text-[13px] font-bold text-white">{title}</p>
           <p className="w-[270px] text-[12px] text-line-2">{body}</p>
         </div>
       </div>

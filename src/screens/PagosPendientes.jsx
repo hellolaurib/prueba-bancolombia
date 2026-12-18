@@ -20,9 +20,11 @@ const PAGOS = [
 const FILTROS = ['Todos', 'USD', 'EUR', 'JPY']
 
 // 01b Pagos pendientes (node 213:990)
-export default function PagosPendientes({ onBack, onPagar, onInicio }) {
+// `programado`: the 20 ene USD payment was covered with a target-rate purchase.
+export default function PagosPendientes({ onBack, onPagar, onInicio, programado }) {
   const [filtro, setFiltro] = useState('Todos')
-  const visibles = PAGOS.filter((p) => filtro === 'Todos' || p.code === filtro)
+  const pagos = PAGOS.map((p) => (p.target && programado ? { ...p, estado: 'Programado', target: false } : p))
+  const visibles = pagos.filter((p) => filtro === 'Todos' || p.code === filtro)
   const meses = [...new Set(visibles.map((p) => p.mes))]
 
   return (
