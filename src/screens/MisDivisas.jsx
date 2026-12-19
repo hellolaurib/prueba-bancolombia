@@ -129,27 +129,6 @@ export default function MisDivisas({ onPendientes, onComprar }) {
                 )}
               </div>
             ))}
-            <div className="flex w-[306px] shrink-0 snap-start flex-col items-start gap-3 pr-5">
-              <p className="font-fustat text-[17px] font-semibold leading-[28px] text-[#191c3c]">Tasa de conversión</p>
-              <div className="flex w-full items-end gap-[25px]">
-                <div className="flex items-center gap-[6px]">
-                  <img alt="" src={img.usdcCoin} width={41} height={41} className="size-[41px]" />
-                  <div className="flex w-[52px] flex-col items-start font-fustat text-[10px]">
-                    <p className="-mb-[9px] leading-[26px] text-[#727272]">USDc/COP</p>
-                    <p className="leading-[26px] text-[#15813e]">Subió +15%</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-[14px] font-fustat">
-                  {[['$3.200', 'Venta'], ['$3.100', 'Compra']].map(([v, l]) => (
-                    <div key={l} className="flex w-[84px] flex-col items-start">
-                      <p className="trim text-[14px] leading-[23px] text-[#191c3c]">{v}</p>
-                      <p className="text-[10px] leading-[26px] text-[#727272]">{l}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <img alt="" src={img.scroll} className="h-1 w-[30px]" />
-            </div>
           </div>
 
           <Indicador />
